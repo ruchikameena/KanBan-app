@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { auth } from '../firebase';
 import { useNavigate } from 'react-router-dom';
-import { showRestrictedPopup } from '../helpers/roleUtils';
 
 const Home = () => {
     const navigate = useNavigate();
     const [role, setRole] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [columns, setColumns] = useState(["To Do", "In Progress", "Done"]);
 
     useEffect(() => {
         const user = auth.currentUser;
@@ -24,13 +24,35 @@ const Home = () => {
     }, [navigate]);
 
     const handleDelete = () => {
-        if (showRestrictedPopup(role)) return;
-        alert("🗑 Task Deleted (Admin Only Function)");
+        if (role !== 'admin') {
+            alert("Only Admins can delete tasks!");
+            return;
+        }
+        if (columns.length > 0) {
+            const updatedColumns = [...columns];
+            updatedColumns.pop();
+            setColumns(updatedColumns);
+            alert("Last Column Deleted!");
+        } else {
+            alert("No columns left to delete!");
+        }
     };
 
     const handleAddColumn = () => {
-        if (showRestrictedPopup(role)) return;
-        alert("🆕 Column Added (Admin Only Function)");
+        if (role !== 'admin') {
+            alert("Only Admins can add columns!");
+            return;
+        }
+        const newColumnName = prompt("Enter new column name:");
+        if (newColumnName) {
+            setColumns([...columns, newColumnName]);
+            alert(`Column "${newColumnName}" added!`);
+        }
+    };
+
+    const handleRoleChange = (newRole) => {
+        localStorage.setItem('role', newRole);
+        setRole(newRole);
     };
 
     if (loading) return <p>Loading dashboard...</p>;
@@ -40,6 +62,27 @@ const Home = () => {
             <h2>Welcome to the Kanban Board</h2>
             <p>Your Role: <strong>{role}</strong></p>
 
+            {/* Role Switcher for testing */}
+            <div style={{ marginBottom: '10px' }}>
+                <button onClick={() => handleRoleChange('admin')} style={{ marginRight: '5px' }}>
+                    Switch to Admin
+                </button>
+                <button onClick={() => handleRoleChange('user')}>
+                    Switch to User
+                </button>
+            </div>
+
+            {/* Column List */}
+            <div style={{ marginBottom: '10px' }}>
+                <h3>Columns:</h3>
+                <ul>
+                    {columns.map((col, index) => (
+                        <li key={index}>{col}</li>
+                    ))}
+                </ul>
+            </div>
+
+            {/* Admin Actions */}
             <button
                 onClick={handleAddColumn}
                 disabled={role !== 'admin'}
@@ -60,7 +103,7 @@ const Home = () => {
                     cursor: role !== 'admin' ? 'not-allowed' : 'pointer'
                 }}
             >
-                🗑 Delete Task
+                🗑 Delete Last Column
             </button>
         </div>
     );

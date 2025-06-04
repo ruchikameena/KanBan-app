@@ -1,27 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Login from "./Login";
 import Register from "./Register";
+import Home from "./Home";
 
 const Landing = () => {
     const [showLogin, setShowLogin] = useState(true);
+    const [loggedIn, setLoggedIn] = useState(false);
 
-    // Automatically show login if user just registered
-    useEffect(() => {
-        const registered = localStorage.getItem("registered");
-        if (registered) {
-            setShowLogin(true);
-            localStorage.removeItem("registered"); // clean up
-        }
-    }, []);
-
-    const handleRegistered = () => {
-        localStorage.setItem("registered", "true");
-        setShowLogin(true);
-    };
+    if (loggedIn) {
+        return <Home />;
+    }
 
     return (
         <div style={{ display: "flex", height: "100vh" }}>
-            {/* Left side visual */}
             <div
                 style={{
                     flex: 1,
@@ -29,7 +20,7 @@ const Landing = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    flexDirection: "column"
+                    flexDirection: "column",
                 }}
             >
                 <h2 style={{ fontSize: "2rem", marginBottom: "1rem" }}>🌿 Welcome to Kanban Board</h2>
@@ -38,11 +29,12 @@ const Landing = () => {
                 </p>
             </div>
 
-            {/* Right side auth section */}
-            <div style={{ flex: 1, padding: "2rem", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div
+                style={{ flex: 1, padding: "2rem", display: "flex", flexDirection: "column", justifyContent: "center" }}
+            >
                 {showLogin ? (
                     <>
-                        <Login />
+                        <Login onLogin={() => setLoggedIn(true)} />
                         <p style={{ marginTop: "1rem" }}>
                             New here?{" "}
                             <button
@@ -55,7 +47,7 @@ const Landing = () => {
                     </>
                 ) : (
                     <>
-                        <Register onRegistered={handleRegistered} />
+                        <Register onRegistered={() => setShowLogin(true)} />
                         <p style={{ marginTop: "1rem" }}>
                             Already registered?{" "}
                             <button
