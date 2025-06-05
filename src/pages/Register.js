@@ -24,6 +24,7 @@ const Register = ({ onRegistered }) => {
             // Save role & email in localStorage
             localStorage.setItem("role", role);
             localStorage.setItem("email", email);
+            localStorage.setItem("displayName",displayName);
 
             // Send verification email
             await sendEmailVerification(user);
