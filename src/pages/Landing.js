@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Login from "./Login";
 import Register from "./Register";
 import Home from "./Home";
+import './Landing.css';
 
 const Landing = () => {
     const [showLogin, setShowLogin] = useState(true);
@@ -12,26 +13,15 @@ const Landing = () => {
     }
 
     return (
-        <div style={{ display: "flex", height: "100vh" }}>
-            <div
-                style={{
-                    flex: 1,
-                    background: "#eef",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexDirection: "column",
-                }}
-            >
-                <h2 style={{ fontSize: "2rem", marginBottom: "1rem" }}>🌿 Welcome to Kanban Board</h2>
-                <p style={{ maxWidth: "70%", textAlign: "center", color: "#333" }}>
+        <div style={{ display: "flex", height: "88.5vh" }}>
+            <div className="Landing_main" >
+                <h2 className="main_text_h2" style={{ borderBottom: '4px double #FF6500',marginBottom:'10px',boxShadow:'-10px -10px 20px black',borderRadius:'0 20px 20px 20px'}}>Welcome to Kanban Board</h2>
+                <p className="main_text_p" style={{ borderTop: '4px double #FF6500', boxShadow: '10px 10px 20px black', borderRadius: '20px 20px 0 20px' }}>
                     Organize your team's workflow. Admins can manage tasks, members can collaborate!
                 </p>
             </div>
 
-            <div
-                style={{ flex: 1, padding: "2rem", display: "flex", flexDirection: "column", justifyContent: "center" }}
-            >
+            <div className="Landing_side">
                 {showLogin ? (
                     <>
                         <Login onLogin={() => setLoggedIn(true)} />

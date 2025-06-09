@@ -1,12 +1,12 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import './Login.css';
 import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 
 const Login = ({ onLogin }) => {
+    //for better state management while authentication
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-
-    // Modal state
     const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
     const [resetEmail, setResetEmail] = useState("");
     const [resetMessage, setResetMessage] = useState("");
@@ -16,7 +16,7 @@ const Login = ({ onLogin }) => {
         const auth = getAuth();
 
         try {
-            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            await signInWithEmailAndPassword(auth, email, password);
             const storedRole = localStorage.getItem("role") || "user";
             localStorage.setItem("email", email);
             localStorage.setItem("role", storedRole);
@@ -43,8 +43,8 @@ const Login = ({ onLogin }) => {
 
     return (
         <>
-            <form onSubmit={handleLogin} style={{ maxWidth: "400px", margin: "0 auto" }}>
-                <h2>Login</h2>
+            <form onSubmit={handleLogin} className="Login_form">
+                <h1 className="Login_heading">Login</h1>
                 {error && <p style={{ color: "red" }}>{error}</p>}
                 <input
                     type="email"
@@ -52,7 +52,7 @@ const Login = ({ onLogin }) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    style={{ display: "block", marginBottom: "10px", width: "100%", padding: "8px" }}
+                    className="Login_input"
                 />
                 <input
                     type="password"
@@ -60,28 +60,20 @@ const Login = ({ onLogin }) => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    style={{ display: "block", marginBottom: "10px", width: "100%", padding: "8px" }}
+                    className="Login_input"
                 />
-                <button type="submit" style={{ padding: "10px 20px" }}>Login</button>
-                <div style={{ marginTop: "10px" }}>
+                <br />
+                <div >
                     <button
                         type="button"
                         onClick={() => setShowForgotPasswordModal(true)}
-                        style={{
-                            background: "none",
-                            color: "blue",
-                            textDecoration: "underline",
-                            border: "none",
-                            cursor: "pointer",
-                            padding: "0"
-                        }}
+                        className="Login_links"
                     >
                         Forgot Password?
                     </button>
                 </div>
+                <button type="submit" className="Login_btn">Login</button>
             </form>
-
-            {/* Forgot Password Modal */}
             {showForgotPasswordModal && (
                 <div
                     style={{

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { auth } from "../firebase"; // ✅ Make sure path is correct
 import { signOut, onAuthStateChanged } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
+import './Navbar.css';
 
 const Navbar = () => {
     const navigate = useNavigate();
@@ -29,24 +30,15 @@ const Navbar = () => {
             localStorage.clear(); // Remove stored session info
             navigate("/");
         } catch (err) {
-            alert("❌ Logout failed: " + err.message);
+            alert("Logout failed: " + err.message);
         }
     };
 
     return (
-        <nav
-            style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                padding: "1rem 2rem",
-                background: "#f8f8f8",
-                borderBottom: "1px solid #ddd",
-            }}
-        >
-            <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => navigate("/")}>
-                🗂 Kanban Board
-            </h3>
+        <nav>
+            <h1 className="app_name" style={{ margin: 0, cursor: "pointer" }} onClick={() => navigate("/")}>
+                Kanban Board
+            </h1>
 
             <div>
                 {isLoggedIn && role === "admin" && (
@@ -59,7 +51,7 @@ const Navbar = () => {
                 )}
                 {isLoggedIn && (
                     <button onClick={handleLogout} style={{ cursor: "pointer" }}>
-                        🚪 Logout
+                        Logout
                     </button>
                 )}
             </div>
