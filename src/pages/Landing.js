@@ -15,8 +15,8 @@ const Landing = () => {
     return (
         <div style={{ display: "flex", height: "88.5vh" }}>
             <div className="Landing_main" >
-                <h2 className="main_text_h2" style={{ borderBottom: '4px double #FF6500',marginBottom:'10px',boxShadow:'-10px -10px 20px black',borderRadius:'0 20px 20px 20px'}}>Welcome to Kanban Board</h2>
-                <p className="main_text_p" style={{ borderTop: '4px double #FF6500', boxShadow: '10px 10px 20px black', borderRadius: '20px 20px 0 20px' }}>
+                <h2 className="main_text_h2" style={{ borderBottom: '4px double #948979',marginBottom:'10px',boxShadow:'-10px -10px 20px black',borderRadius:'0 20px 20px 20px'}}>Welcome to Kanban Board</h2>
+                <p className="main_text_p" style={{ borderTop: '4px double #948979', boxShadow: '10px 10px 20px black', borderRadius: '20px 20px 0 20px' }}>
                     Organize your team's workflow. Admins can manage tasks, members can collaborate!
                 </p>
             </div>
