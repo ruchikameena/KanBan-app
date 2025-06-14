@@ -4,6 +4,11 @@
     box-sizing: border-box;
 }
 
+.landing_container{
+    display: flex;
+    height: 88.5vh;
+}
+
 .Landing_main{
     flex: 1;
     align-items: center;
@@ -16,10 +21,23 @@
     border: 2px solid #948979;
 }
 
-.main_text_h2,.main_text_p{
+.landing_main_text_h2{
     padding: 20px 10px;
     width: 70%;
     text-align: center;
+    border-bottom: 4px double #948979;
+    margin-bottom: 10px;
+    box-shadow: -10px -10px 20px black;
+    border-radius: 0 20px 20px;
+}
+
+.landing_main_text_p {
+    padding: 20px 10px;
+    width: 70%;
+    text-align: center;
+    border-top: 4px double #948979;
+    box-shadow: 10px 10px 20px black;
+    border-radius: 20px 20px 0;
 }
 
 .Landing_side{
@@ -29,4 +47,11 @@
     flex-direction: column;
     justify-content: center;
     background-color: #948979;
+}
+
+@media screen and  (max-width: 800px){
+    .landing_container{
+        flex-direction: column;
+    }
+    
 }
