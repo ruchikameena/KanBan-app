@@ -25,11 +25,10 @@ const Landing = () => {
                 {showLogin ? (
                     <>
                         <Login onLogin={() => setLoggedIn(true)} />
-                        <p style={{ marginTop: "1rem" }}>
+                        <p>
                             New here?{" "}
-                            <button
+                            <button className="landing_link_btn"
                                 onClick={() => setShowLogin(false)}
-                                style={{ color: "blue", border: "none", background: "transparent", cursor: "pointer" }}
                             >
                                 Register
                             </button>
@@ -38,11 +37,10 @@ const Landing = () => {
                 ) : (
                     <>
                         <Register onRegistered={() => setShowLogin(true)} />
-                        <p style={{ marginTop: "1rem" }}>
+                        <p>
                             Already registered?{" "}
-                            <button
+                            <button className="landing_link_btn"
                                 onClick={() => setShowLogin(true)}
-                                style={{ color: "blue", border: "none", background: "transparent", cursor: "pointer" }}
                             >
                                 Login
                             </button>

@@ -9,6 +9,7 @@ nav{
     background-color: #222831;
     display: flex;
     justify-content: space-between;
+    height: 10vh;
 }
 
 .app_name{

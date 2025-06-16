@@ -6,34 +6,80 @@
 
 .Login_form{
     width: 80%;
-    margin: auto;
     text-align: center;
     border: 2px solid rgb(201, 199, 199);
     border-radius: 20px;
-    padding: 20px;
+    margin: auto;
+}
+
+.login_form_content{
+    display: flex;
+    flex-direction: column;
+    padding: 10px 20px;
 }
 
 .Login_heading{
+    color: #222831;
+    text-shadow: 2px 2px 10px #222831;
     margin: 20px 0;
-    text-shadow: 2px 2px 10px  black;
 }
 
 .Login_input{
-    width: 60%;
     padding: 8px;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
 }
 
-.Login_btn{
-    padding: 10px;
-    width: 60%;
-    cursor: pointer;
-}
 
 .Login_links{
     border: none;
-    background-color: white;
+    background-color: transparent;
     color: blue;
     cursor: pointer;
-    margin: 10px 0 12px;
+    margin: 10px 0;
+}
+
+.Login_btn {
+    padding: 10px;
+    margin: 0 0 20px;
+    cursor: pointer;
+    background-color: #222831;
+    border: none;
+    color: #DFD0B8;
+    font-size: large;
+}
+
+.forgot_password{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    text-align: center;
+}
+
+.forgot_password_main{
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+.recovery_input{
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+.close_btn,.recovery_btn{
+    padding: 8px 16px;
+    background-color: #222831;
+    color: #DFD0B8;
+    border: none;
+    cursor: pointer;
+    width: 100%;
 }

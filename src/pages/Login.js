@@ -14,15 +14,12 @@ const Login = ({ onLogin }) => {
     const handleLogin = async (e) => {
         e.preventDefault();
         const auth = getAuth();
-
         try {
             await signInWithEmailAndPassword(auth, email, password);
             const storedRole = localStorage.getItem("role") || "user";
             localStorage.setItem("email", email);
             localStorage.setItem("role", storedRole);
-
             onLogin();
-
         } catch (err) {
             setError(err.message);
         }
@@ -31,7 +28,6 @@ const Login = ({ onLogin }) => {
     const handleForgotPassword = async (e) => {
         e.preventDefault();
         const auth = getAuth();
-
         try {
             await sendPasswordResetEmail(auth, resetEmail);
             setResetMessage("Password reset link sent! Check your email.");
@@ -44,67 +40,32 @@ const Login = ({ onLogin }) => {
     return (
         <>
             <form onSubmit={handleLogin} className="Login_form">
-                <h1 className="Login_heading">Login</h1>
-                {error && <p style={{ color: "red" }}>{error}</p>}
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="Login_input"
-                />
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="Login_input"
-                />
-                <br />
-                <div >
-                    <button
-                        type="button"
-                        onClick={() => setShowForgotPasswordModal(true)}
-                        className="Login_links"
-                    >
-                        Forgot Password?
-                    </button>
+                <div className="login_form_content">
+                    <h1 className="Login_heading">Login</h1>
+                    {error && <p style={{ color: "red" }}>{error}</p>}
+
+                    <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required className="Login_input" />
+
+                    <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required className="Login_input" />
+
+                    <button type="button" onClick={() => setShowForgotPasswordModal(true)} className="Login_links"
+                    > Forgot Password? </button>
+
+                    <button type="submit" className="Login_btn">Login</button>
                 </div>
-                <button type="submit" className="Login_btn">Login</button>
             </form>
             {showForgotPasswordModal && (
-                <div
-                    style={{
-                        position: "fixed",
-                        top: 0, left: 0, right: 0, bottom: 0,
-                        background: "rgba(0,0,0,0.5)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        zIndex: 1000
-                    }}
-                >
-                    <div
-                        style={{
-                            background: "#fff",
-                            padding: "20px",
-                            borderRadius: "8px",
-                            width: "300px"
-                        }}
-                    >
+                <div className="forgot_password">
+                    <div className="forgot_password_main">
+
                         <h3>Reset Password</h3>
-                        <form onSubmit={handleForgotPassword}>
-                            <input
-                                type="email"
-                                placeholder="Enter your email"
-                                value={resetEmail}
-                                onChange={(e) => setResetEmail(e.target.value)}
-                                required
-                                style={{ display: "block", marginBottom: "10px", width: "100%", padding: "8px" }}
-                            />
-                            <button type="submit" style={{ padding: "8px 16px" }}>Send Reset Link</button>
+
+                        <form onSubmit={handleForgotPassword} style={{padding: "2px"}}>
+
+                            <input type="email" placeholder="Enter your email" value={resetEmail} onChange={(e) => setResetEmail(e.target.value)} required className="recovery_input"/>
+
+                            <button type="submit" className="recovery_btn">Send Reset Link</button>
+
                         </form>
                         {resetMessage && (
                             <div
@@ -116,18 +77,12 @@ const Login = ({ onLogin }) => {
                                 {resetMessage}
                             </div>
                         )}
-                        <br />
+                        <p style={{fontStyle: "italic"}}>or</p>
                         <button
                             onClick={() => {
                                 setShowForgotPasswordModal(false);
                                 setResetMessage("");
-                            }}
-                            style={{
-                                padding: "6px 12px",
-                                background: "#ccc",
-                                border: "none",
-                                cursor: "pointer"
-                            }}
+                            }} className="close_btn"
                         >
                             Close
                         </button>

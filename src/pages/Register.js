@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { getAuth, createUserWithEmailAndPassword, updateProfile, sendEmailVerification } from "firebase/auth";
+import './Register.css';
 
 const Register = ({ onRegistered }) => {
     const [email, setEmail] = useState("");
@@ -38,37 +39,39 @@ const Register = ({ onRegistered }) => {
     };
 
     return (
-        <form onSubmit={handleRegister}>
-            <h2>Register</h2>
-            {error && <p style={{ color: "red" }}>{error}</p>}
-            <input
-                type="text"
-                placeholder="Display Name"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                required
-            />
-            <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-            />
-            <input
-                type="password"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-            />
+        <form onSubmit={handleRegister} className="register_form">
+            <div className="register_form_content">
+                <h1 className="register_heading">Register</h1>
+                {error && <p style={{ color: "red" }}>{error}</p>}
+                <input
+                    type="text"
+                    placeholder="Display Name"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    required className="register_input"
+                />
+                <input
+                    type="email"
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required className="register_input"
+                />
+                <input
+                    type="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required className="register_input"
+                />
 
-            <select value={role} onChange={(e) => setRole(e.target.value)} required>
-                <option value="user">User</option>
-                <option value="admin">Admin</option>
-            </select>
+                <select value={role} onChange={(e) => setRole(e.target.value)} required className="register_select">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
 
-            <button type="submit">Register</button>
+                <button type="submit" className="register_btn">Register</button>
+            </div>
         </form>
     );
 };

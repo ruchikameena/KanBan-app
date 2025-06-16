@@ -6,7 +6,7 @@
 
 .landing_container{
     display: flex;
-    height: 88.5vh;
+    height: 90vh;
 }
 
 .Landing_main{
@@ -49,7 +49,41 @@
     background-color: #948979;
 }
 
-@media screen and  (max-width: 800px){
+.landing_link_btn{
+    color: blue;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* theme CSS */
+/* body.light{
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --navbar-bg: #f4f4f4;
+}
+
+body.dark{
+    --bg-color: #121212;
+    --tect-color: #ffffff;
+    --navbar-bg: #1e1e1e;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar{
+    background-color: var(--navbar-bg);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+} */
+
+@media screen and  (max-width: 600px){
     .landing_container{
         flex-direction: column;
     }
