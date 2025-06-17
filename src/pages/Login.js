@@ -29,7 +29,12 @@ const Login = ({ onLogin }) => {
         e.preventDefault();
         const auth = getAuth();
         try {
-            await sendPasswordResetEmail(auth, resetEmail);
+            const action_mail_code = {
+                url: "http://localhost:5000/login",
+                handleCodeInApp: true
+            };
+            await sendPasswordResetEmail(auth, resetEmail, action_mail_code);
+            
             setResetMessage("Password reset link sent! Check your email.");
             setResetEmail("");
         } catch (err) {

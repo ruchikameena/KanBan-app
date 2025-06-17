@@ -5,7 +5,8 @@
 /.pnp
 .pnp.js
 /backend/.env
-
+/backend/serviceAccountKey.json
+/kanban-app-314b4-firebase-adminsdk-fbsvc-e00a4c977b.json
 # testing
 /coverage
 
