@@ -33,7 +33,12 @@ const Login = ({ onLogin }) => {
                 url: "http://localhost:5000/login",
                 handleCodeInApp: true
             };
-            await sendPasswordResetEmail(auth, resetEmail, action_mail_code);
+            await fetch("http://localhost:5000/send-password-reset", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: resetEmail }),
+            });
+              
             
             setResetMessage("Password reset link sent! Check your email.");
             setResetEmail("");

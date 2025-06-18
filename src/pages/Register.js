@@ -28,8 +28,13 @@ const Register = ({ onRegistered }) => {
             localStorage.setItem("displayName",displayName);
 
             // Send verification email
-            await sendEmailVerification(user);
-            alert("Verification email sent! Please check your inbox.");
+            await fetch("http://localhost:5000/send-verification-email", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, displayName }),
+            });
+            alert("Custom verification email sent!");
+              
 
             onRegistered();
 
