@@ -63,6 +63,7 @@ app.post("/send-password-reset", async (req, res) => {
         await transporter.sendMail(mailOptions);
         res.status(200).json({ message: "Password reset email sent." });
     } catch (err) {
+        console.error("Error sending verification email:", err);
         res.status(500).json({ error: err.message });
     }
 });

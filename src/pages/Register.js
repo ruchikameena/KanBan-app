@@ -1,12 +1,13 @@
 import React, { useState } from "react";
-import { getAuth, createUserWithEmailAndPassword, updateProfile, sendEmailVerification } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, updateProfile, signOut } from "firebase/auth";
 import './Register.css';
+import { useNavigate } from "react-router-dom";
 
 const Register = ({ onRegistered }) => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [displayName, setDisplayName] = useState("");
-    const [role, setRole] = useState("user");  // default role user
+    const [role, setRole] = useState("user");
     const [error, setError] = useState("");
 
     const handleRegister = async (e) => {
@@ -17,15 +18,18 @@ const Register = ({ onRegistered }) => {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
 
-            // Update display name
             if (displayName) {
                 await updateProfile(user, { displayName });
             }
+            const selectedRole = document.querySelector(".register_select").value;
 
-            // Save role & email in localStorage
-            localStorage.setItem("role", role);
-            localStorage.setItem("email", email);
-            localStorage.setItem("displayName",displayName);
+            const userDetails = {
+                email,
+                displayName,
+                role: role
+            };
+
+            localStorage.setItem("user",JSON.stringify(userDetails));
 
             // Send verification email
             await fetch("http://localhost:5000/send-verification-email", {
@@ -37,6 +41,10 @@ const Register = ({ onRegistered }) => {
               
 
             onRegistered();
+
+            await signOut(getAuth());
+            alert("registration successful! Please login to continue.");
+            Navigate("/login");
 
         } catch (err) {
             setError(err.message);

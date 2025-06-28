@@ -1,6 +1,6 @@
 import { useState } from "react";
 import './Login.css';
-import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 
 const Login = ({ onLogin }) => {
     //for better state management while authentication
@@ -15,10 +15,18 @@ const Login = ({ onLogin }) => {
         e.preventDefault();
         const auth = getAuth();
         try {
-            await signInWithEmailAndPassword(auth, email, password);
-            const storedRole = localStorage.getItem("role") || "user";
-            localStorage.setItem("email", email);
-            localStorage.setItem("role", storedRole);
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            const user = userCredential.user;
+
+            const stored = JSON.parse(localStorage.getItem("user")) || {};
+
+            const updatedUser = {
+                ...stored,
+                email: user.email,
+                displayName: user.displayName || stored.displayName || "",
+            };
+
+            localStorage.setItem("user",JSON.stringify(updatedUser));
             onLogin();
         } catch (err) {
             setError(err.message);
@@ -29,10 +37,10 @@ const Login = ({ onLogin }) => {
         e.preventDefault();
         const auth = getAuth();
         try {
-            const action_mail_code = {
-                url: "http://localhost:5000/login",
-                handleCodeInApp: true
-            };
+            // const action_mail_code = {
+            //     url: "http://localhost:5000/login",
+            //     handleCodeInApp: true
+            // };
             await fetch("http://localhost:5000/send-password-reset", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
